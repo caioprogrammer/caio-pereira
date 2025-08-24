@@ -1,0 +1,150 @@
+<section class="ecom-banner">
+  <div class="ecom-banner__header container">
+    <a href="/" class="ecom-banner__header-logo">
+      {{ section.settings.logo_image | image_url: width: 404 | image_tag }}
+    </a>
+    <div class="ecom-banner__infos">
+      <p>
+        {{ section.settings.central_text }}
+      </p>
+      <a href="#" class="btn">
+        {{ section.settings.button_text }}
+        <svg
+          width="30"
+          height="12"
+          viewBox="0 0 30 12"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"><path d="M1.564 5.693h-.75v1.5h.75zm27.888 1.28a.75.75 0 0 0 0-1.06L24.68 1.14a.75.75 0 1 0-1.06 1.06l4.242 4.243-4.242 4.243a.75.75 0 0 0 1.06 1.06zm-27.888.22h27.358v-1.5H1.564z" fill="currentColor" /></svg>
+      </a>
+    </div>
+  </div>
+  <div class="ecom-banner__content">
+    {% if section.settings.primary_image %}
+      {{ section.settings.primary_image | image_url: width: 1920 | image_tag }}
+    {% else %}
+      {{ 'lifestyle-2' | placeholder_svg_tag: 'svg-placeholder' }}
+    {% endif %}
+    <div class="container text-info">
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when 'text' %}
+            <div class="text-info__content">
+              <h2>
+                {{ block.settings.banner_title }}
+              </h2>
+            {% when 'textarea' %}
+              <p>
+                {{ block.settings.banner_description }}
+              </p>
+            </div>
+
+          {% when 'button' %}
+            <a href="#" class="btn">
+              {{ block.settings.banner_button_text }}
+              <svg
+                width="30"
+                height="12"
+                viewBox="0 0 30 12"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"><path d="M1.564 5.693h-.75v1.5h.75zm27.888 1.28a.75.75 0 0 0 0-1.06L24.68 1.14a.75.75 0 1 0-1.06 1.06l4.242 4.243-4.242 4.243a.75.75 0 0 0 1.06 1.06zm-27.888.22h27.358v-1.5H1.564z" fill="currentColor" /></svg>
+            </a>
+        {% endcase %}
+      {% endfor %}
+    </div>
+  </div>
+  <div class="ecom-banner__down-tip">
+    <div class="container">
+      <p>
+        SUSTAINABLE, ETHICALLY MADE CLOTHES IN SIZES XXS TO 6XL
+      </p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+  {
+    "name": "Banner with Header",
+    "tag": "section",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Header Infos"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_image",
+        "label": "Logo Image"
+      },
+      {
+        "type": "text",
+        "default": "Find the ideal gift for your loved ones.",
+        "label": "Central text of header",
+        "id": "central_text"
+      },
+      {
+        "type": "text",
+        "id": "button_text",
+        "label": "Text button",
+        "default": "CHOOSE GIFT"
+      }, {
+        "type": "header",
+        "content": "Primary Banner Infos"
+      }, {
+        "type": "image_picker",
+        "id": "primary_image",
+        "label": "Primary Image"
+      }, {
+        "type": "header",
+        "content": "Tip Text"
+      }, {
+        "type": "text",
+        "default": "SUSTAINABLE, ETHICALLY MADE CLOTHES IN SIZES XXS TO 6XL",
+        "id": "tip_text",
+        "label": "Tip Text content"
+      }
+    ],
+    "blocks": [
+      {
+        "name": "Title",
+        "limit": 1,
+        "type": "text",
+        "settings": [
+          {
+            "type": "text",
+            "default": "The Gift Guide",
+            "id": "banner_title",
+            "label": "Banner Title"
+          }
+        ]
+      }, {
+        "name": "Description",
+        "limit": 1,
+        "type": "textarea",
+        "settings": [
+          {
+            "type": "textarea",
+            "label": "Banner Description",
+            "id": "banner_description"
+          }
+        ]
+      }, {
+        "name": "Banner Button",
+        "type": "button",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "text",
+            "id": "banner_button_text",
+            "label": "Text button",
+            "default": "SHOP NOW"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Banner with Header"
+      }
+    ]
+  }
+{% endschema %}

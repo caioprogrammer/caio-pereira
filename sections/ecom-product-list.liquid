@@ -1,0 +1,214 @@
+<section class="ecom-product-list">
+    <div class="container">
+        <div class="ecom-product-list__title">
+            {{ section.settings.showcase_title }}
+        </div>
+        <div class="ecom-product-list__grid">
+            {% for block in section.blocks %}
+                {% case block.type %}
+                    {% when 'product' %}
+                    {% assign produto = all_products[block.settings.product_info] %}
+                        <div class="product-block">
+                            <div 
+                            class="product-block__hotspot" 
+                            style="top: {{ block.settings.product_hotspot_vertical }}%; left: {{ block.settings.product_hotspot_horizontal }}%"
+                            data-product="{{ produto.handle }}"
+                            >
+                                +
+                            </div>
+                            {% if produto.featured_image %}
+                                {{ produto.featured_image | image_url: width: 600, height: 600 | image_tag: alt: produto.title }}
+                            {% endif %}
+                        </div>
+                {% endcase %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<div id="productModal" class="product-modal" style="display: none;">
+  <div class="product-modal__content">
+    <span class="product-modal__close">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="m5.038 4.944 8.485 8.485m-8.485 0 8.485-8.486" stroke="#000" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="round"/></svg>
+    </span>
+    <div id="productModalContent" class="product-modal__body"></div>
+  </div>
+</div>
+
+<script>
+    const hotspots = document.querySelectorAll(".product-block__hotspot");
+    const modal = document.getElementById("productModal");
+    const modalContent = document.getElementById("productModalContent");
+    const closeBtn = document.querySelector(".product-modal__close");
+
+    function formatMoney(cents, currency) {
+    return new Intl.NumberFormat("pt-BR", {
+            style: "currency",
+            currency: currency
+        }).format(cents / 100);
+    }
+
+    hotspots.forEach(hotspot => {
+    hotspot.addEventListener("click", function() {
+        const handle = this.getAttribute("data-product");
+
+        fetch(`/products/${handle}.js`)
+        .then(res => res.json())
+        .then(product => {
+            const price = formatMoney(product.price, window.Shopify.currency.active);
+
+            modalContent.innerHTML = `
+            <div class="product-modal__image">
+                <img src="${product.images[0]}" width="120" height="140" alt="${product.title}">
+                <div class="product-modal__info">
+                    <h2 class="product-modal__title">${product.title}</h2>
+                    <div class="product-modal__price">${price}</div>
+                    <div class="product-modal__desc">${product.description}</div>
+                </div>
+            </div>
+            <div class="product-modal__info">
+                <form method="post" action="/cart/add" class="product-modal__form">
+                <div id="variantSelectors"></div>
+                <button class="btn" type="submit">
+                    ADD TO CART
+                    <svg width="30" height="12" viewBox="0 0 30 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.564 5.693h-.75v1.5h.75zm27.888 1.28a.75.75 0 0 0 0-1.06L24.68 1.14a.75.75 0 1 0-1.06 1.06l4.242 4.243-4.242 4.243a.75.75 0 0 0 1.06 1.06zm-27.888.22h27.358v-1.5H1.564z" fill="currentColor"/></svg>
+                </button>
+                </form>
+            </div>
+            `;
+
+            renderVariants(product); // chama função que cria os botões e select
+            modal.style.display = "flex";
+        });
+    });
+    });
+
+    function renderVariants(product) {
+    const variantContainer = document.getElementById("variantSelectors");
+    const colors = [...new Set(product.variants.map(v => v.option2))];
+    const sizes = [...new Set(product.variants.map(v => v.option1))];
+
+    let html = `
+        <div class="variant-group">
+        <label>Color</label>
+        <div class="variant-colors">
+            ${colors.map(c => `
+            <button 
+                type="button" 
+                class="color-swatch" 
+                data-color="${c}" 
+                >
+                <div class="swatch-border" style="background-color: ${c.toLowerCase()};"></div>
+                ${c}
+            </button>
+            `).join("")}
+        </div>
+        </div>
+        <div class="variant-group">
+        <label>Size</label>
+        <div class="select-container">
+            <select id="sizeSelect">
+                <option>Choose your size</option>
+            </select>
+        </div>
+        </div>
+        <input type="hidden" name="id" id="variantId">
+    `;
+
+    variantContainer.innerHTML = html;
+
+    // comportamento dos botões de cor
+    document.querySelectorAll(".color-swatch").forEach(btn => {
+        btn.addEventListener("click", () => {
+            document.querySelectorAll(".color-swatch").forEach(b => { b.style.background = ""; b.style.color = ""});
+            btn.style.background = 'black';
+            btn.style.color = 'white';
+
+            const selectedColor = btn.dataset.color;
+            const sizeSelect = document.getElementById("sizeSelect");
+            sizeSelect.innerHTML = "<option>Choose your size</option>";
+
+            const availableSizes = product.variants.filter(v => v.option2 === selectedColor && v.available);
+
+            availableSizes.forEach(v => {
+                sizeSelect.innerHTML += `<option value="${v.id}">${v.option1}</option>`;
+            });
+
+            sizeSelect.addEventListener("change", () => {
+                const chosen = product.variants.find(v => v.id == sizeSelect.value);
+                if (chosen) {
+                document.getElementById("variantId").value = chosen.id;
+                }
+            });
+        });
+    });
+    }
+
+  closeBtn.addEventListener("click", function() {
+    modal.style.display = "none";
+  });
+
+  window.addEventListener("click", function(e) {
+    if (e.target == modal) {
+      modal.style.display = "none";
+    }
+  });
+</script>
+
+{% schema %}
+{
+    "name": "Product List - Ecom",
+    "tag": "section",
+    "settings": [
+        {
+            "type": "header",
+            "content": "Header Infos"
+        },
+        {
+            "type": "text",
+            "default": "Tisso vison in the wild",
+            "id": "showcase_title",
+            "label": "Showcase Title"
+        }
+    ],
+    "blocks": [
+        {
+            "name": "Product",
+            "type": "product",
+            "limit": 6,
+            "settings": [
+                {
+                    "type": "product",
+                    "id": "product_info",
+                    "label": "Product block"
+                },
+                {
+                    "type": "range",
+                    "id": "product_hotspot_vertical",
+                    "label": "Hotspot vertical position",
+                    "min": 0,
+                    "max": 100,
+                    "default": 0,
+                    "step": 1,
+                    "unit": "%"
+                },
+                {
+                    "type": "range",
+                    "id": "product_hotspot_horizontal",
+                    "label": "Hotspot horizontal position",
+                    "default": 0,
+                    "min": 0,
+                    "max": 100,
+                    "step": 1,
+                    "unit": "%"
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Product List - Ecom"
+        }
+    ]
+}
+{% endschema %}

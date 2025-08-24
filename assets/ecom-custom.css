@@ -1,0 +1,324 @@
+@import url('https://fonts.googleapis.com/css2?family=Lustria:ital,wght@0,100..900;1,100..900');
+.container {
+    width: 100%;
+    padding: 0 5%;
+    margin: 0 auto;
+}
+a {
+    text-decoration: none;
+}
+.btn {
+    width: 100%;
+    max-width: 220px;
+    height: 50px;
+    background: #000000;
+    background: linear-gradient(to left, #000000 50%, #FFF544 50%) right;
+    background-size: 200%;
+    transition: .5s ease-out;
+    color: #ffffff;
+    transition: ease-out 300ms all;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #F5F5F5;
+    font-family: 'Jost';
+    font-size: 16px;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+    border: 0;
+    cursor: pointer;
+}
+.btn:hover {
+    color: #000000;
+    background-position: left;
+    box-shadow: 0 2px 4px 0 rgba(0,0,0,.2);
+}
+
+.ecom-banner {
+  margin-bottom: 90px;
+}
+.ecom-banner__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  color: #000000;
+  background-color: #F5F5F5;
+}
+.ecom-banner__header-logo img {
+    max-width: 152px;
+    max-height: 20px;
+}
+
+.ecom-banner__content {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ecom-banner__content img {
+    max-width: 100%;
+    height: 100%;
+}
+.ecom-banner__content .text-info {
+    position: absolute;
+    bottom: 6rem;
+    left: 0;
+    max-width: 675px;
+}
+.ecom-banner__content .text-info h2 {
+    font-size: 70px;
+    margin-bottom: 2rem;
+}
+.ecom-banner__content .text-info p {
+    font-size: 20px;
+    line-height: 140%;
+    margin-bottom: 2rem;
+}
+
+.ecom-banner__down-tip {
+    background-color: #F5F5F5;
+    text-align: center;
+    padding: 10px 0;
+}
+.ecom-banner__down-tip .container p {
+    margin: 0;
+}
+
+
+.ecom-product-list__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.ecom-product-list__title {
+  margin-bottom: 30px;
+  font-family: 'Lustria';
+  font-size: 36px;
+  color: #000000;
+}
+
+.product-block {
+    position: relative;
+}
+.product-block img {
+    max-width: 100%;
+    aspect-ratio: 4 / 4;
+    height: auto;
+}
+.product-block__hotspot {
+    position: absolute;
+    background-color: #ffffff;
+    color: #000000;
+    font-size: 18px;
+    font-weight: 500;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 100%;
+    cursor: pointer;
+}
+
+
+
+/* PRODUCT MODAL CSS */
+
+.product-modal {
+  position: fixed; 
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  z-index: 9999;
+}
+
+.product-modal__content {
+  background: #fff;
+  padding: 25px 20px;
+  max-width: 400px;
+  width: 90%;
+  position: relative;
+  box-shadow: 0 2px 4px 0 rgba(0,0,0,.2);
+  display: flex;
+  gap: 20px;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.product-modal__close {
+  position: absolute; 
+  top: 15px; 
+  right: 20px; 
+  cursor: pointer;
+  font-size: 28px;
+  font-weight: bold;
+  color: #333;
+}
+
+.product-modal__body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.product-modal__image {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+}
+
+.product-modal__image img {
+  width: 100%;
+  max-width: 120px;
+  height: auto;
+  border-radius: 0px;
+  border: 1px solid #eee;
+}
+
+.product-modal__info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.product-modal__info * {
+  margin: 0;
+}
+.product-modal__info .btn {
+  max-width: 100%;
+}
+
+.product-modal__title {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 120%;
+  margin-bottom: 20px;
+}
+
+.product-modal__price {
+  font-size: 16px;
+  color: #000;
+  font-family: 'Lustria';
+  margin-bottom: 12px;
+  font-weight: 300;
+}
+
+.product-modal__desc p {
+  color: #000000;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 110%;
+  letter-spacing: -1%;
+}
+
+.product-modal__form select {
+  width: 100%;
+  padding: 8px;
+  font-size: 18px;
+  margin-bottom: 10px;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+  position: relative;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.variant-group {
+  margin-bottom: 15px;
+}
+
+.variant-colors {
+  display: flex;
+}
+
+.color-swatch {
+  border: 1px solid #000000;
+  background: #fff;
+  color: #000000;
+  cursor: pointer;
+  transition: 0.2s;
+  width: 100%;
+  height: 40px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  font-size: 18px;
+  letter-spacing: -2%;
+  font-weight: 300;
+}
+.color-swatch .swatch-border {
+  display: block;
+  width: 6px;
+  height: 100%;
+  border-right: 1px solid #000;
+  margin-right: 10px;
+}
+.color-swatch:hover {
+  opacity: 0.8;
+}
+.ecom-banner__infos {
+  display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: auto;
+}
+.ecom-banner__header-logo {
+  flex: 1;
+}
+
+
+@media screen and (max-width: 768px) {
+  .ecom-banner__content .text-info h2 {
+    font-size: 30px;
+    text-align: center;
+  }
+  .ecom-banner__content .text-info p {
+    font-size: 16px;
+    text-align: center;
+  }
+  .ecom-banner__content .text-info {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .ecom-banner__infos {
+    display: none;
+  }
+  .ecom-banner__down-tip p {
+    font-size: 14px;
+    letter-spacing: 0;
+  }
+
+
+  .ecom-banner {
+    margin-bottom: 40px;
+  }
+  .ecom-product-list__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .ecom-product-list__title {
+    font-size: 24px;
+    text-align: center;
+  }
+  .svg-placeholder {
+    height: 420px;
+  }
+}
